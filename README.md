@@ -19,7 +19,8 @@ See everything in one go, including the bad inputs:
 python demo.py --data path/to/coherent-clinical-data-csv
 ```
 
-Start the query API, then open http://127.0.0.1:8000/docs in a browser:
+Open the web page, where you choose filters, get a count or a clear refusal, and see how each filter narrows the group
+(API documentation is at http://127.0.0.1:8000/docs):
 
 ```
 python serve.py
@@ -48,8 +49,9 @@ Row numbers count data rows, so the first row under the header is 1.
 6. **`pipeline/privacy.py`** swaps names, addresses and IDs for made-up ones, shifts dates, then searches the result for original details and stops the run if it finds any.
 7. **`pipeline/report.py`** checks that rows read = rows kept + rows rejected, and stops the run if not. Then it writes the reports.
 8. **`pipeline/research.py`** holds the research question as one SQL query.
-9. **`pipeline/api.py`** answers count questions. `serve.py` starts it.
+9. **`pipeline/api.py`** answers count questions, and `pipeline/page.html` is the web page that asks them. `serve.py` starts both.
 10. **`demo.py`** runs the real data, then the made-up bad inputs in `examples/bad_inputs`, then queries that try to single someone out.
+11. **`pipeline/what_if.py`** asks the research question again with one rule changed. `python what_if.py` shows exact numbers to the data owner. The web page only says whether 10 or more patients are affected.
 
 ## Privacy
 
@@ -61,9 +63,9 @@ Row numbers count data rows, so the first row under the header is 1.
 
 ### Several queries that together reveal one person
 
-Example: 21 people have diabetes and 20 of them take metformin. Each count is allowed alone, but subtracting them shows that one person does not take it.
+Example: 26 people have diabetes and 25 of them take metformin. Each count is allowed alone, but subtracting them shows that one person does not take it.
 
-**Built (my own feature):** the API remembers the group behind every answer. It refuses a new count if one group sits inside the other and they differ by fewer than 10 people. The total number of patients counts as already answered.
+**Built (my own feature):** the API remembers the group behind every answer. It refuses a new count if one group sits inside the other and they differ by fewer than 10 people. The total number of patients and the research answer are published, so both count as already answered. On the real data this means the research question is answered, but the same question with tests from any date is refused.
 
 **Not built, and how I would do it:**
 - Three or more queries combined can still get around a pairwise check. I would limit the number of queries per researcher and check combinations.
@@ -91,7 +93,7 @@ Example: 21 people have diabetes and 20 of them take metformin. Each count is al
 
 ## Limits
 
-- The API filters cannot say "after the first metformin date" or "aged 18 or over". Diabetes + metformin + HbA1c above 5.7 gives 70 there, because it includes tests on or before the first metformin date. The exact question is answered by `run.py`.
+- The API covers one diagnosis, one drug and one lab test per question. Age means age at the first prescription of that drug.
 - `clinical.duckdb` holds one row per event. Researchers should get the API, not the file.
 - Gender, race and ethnicity are kept, so a rare combination could still stand out in the file.
 - ECG recordings and images stay as raw data. The leak check reads text, not pictures.

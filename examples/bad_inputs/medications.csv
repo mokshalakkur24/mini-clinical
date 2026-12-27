@@ -21,3 +21,8 @@ START,STOP,PATIENT,PAYER,ENCOUNTER,CODE,DESCRIPTION,BASE_COST,PAYER_COVERAGE,DIS
 2010-06-15T08:00:00Z,,made-up-patient-20,payer-1,visit-20,860975,24 HR Metformin hydrochloride 500 MG Extended Release Oral Tablet,1,0,1,1,,
 2010-06-15T08:00:00Z,,made-up-patient-21,payer-1,visit-21,314076,lisinopril 10 MG Oral Tablet,1,0,1,1,,
 2010-06-15T08:00:00Z,,made-up-patient-19
+2010-06-15T08:00:00Z,,made-up-patient-23,payer-1,visit-23,860975,24 HR Metformin hydrochloride 500 MG Extended Release Oral Tablet,1,0,1,1,,
+2010-06-15T08:00:00Z,,made-up-patient-24,payer-1,visit-24,860975,24 HR Metformin hydrochloride 500 MG Extended Release Oral Tablet,1,0,1,1,,
+2010-06-15T08:00:00Z,,made-up-patient-25,payer-1,visit-25,860975,24 HR Metformin hydrochloride 500 MG Extended Release Oral Tablet,1,0,1,1,,
+2010-06-15T08:00:00Z,,made-up-patient-26,payer-1,visit-26,860975,24 HR Metformin hydrochloride 500 MG Extended Release Oral Tablet,1,0,1,1,,
+2010-06-15T08:00:00Z,,made-up-patient-27,payer-1,visit-27,860975,24 HR Metformin hydrochloride 500 MG Extended Release Oral Tablet,1,0,1,1,,

@@ -12,19 +12,20 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from pipeline.api import create_app
+from pipeline.api import RESEARCH_FILTERS, create_app
 from pipeline.privacy import load_key
 from pipeline.research import safe_count
 from run import DEFAULT_KEY, main, run_pipeline
 
 BAD_INPUTS = Path(__file__).parent / "examples" / "bad_inputs"
 QUERIES = [
+    ("The research question, asked through the API", RESEARCH_FILTERS),
     ("Diabetes patients", {"diagnosis": "44054006"}),
     ("Same again: allowed, it reveals nothing new", {"diagnosis": "44054006"}),
     ("One person: the only one on lisinopril", {"drug": "lisinopril"}),
     ("Nobody: same reply as for one person", {"drug": "aspirin"}),
     ("Asking for a patient by ID", {"diagnosis": "44054006", "patient_id": "p01"}),
-    ("Diabetes AND metformin: subtracting from 21 would isolate 1 person",
+    ("Diabetes AND metformin: subtracting from 26 would isolate 1 person",
      {"diagnosis": "44054006", "drug": "metformin"}),
 ]
 

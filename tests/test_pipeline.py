@@ -8,6 +8,7 @@ import duckdb
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
+from pipeline.api import RESEARCH_FILTERS, find_patients
 from pipeline.drug_names import generic_name
 from pipeline.loading import InputError
 from pipeline.privacy import PrivacyError, load_key
@@ -83,6 +84,9 @@ def clinic(tmp_path):
 def test_research_question(clinic, details, counted):
     clinic.person("extra", **details)
     assert clinic.run() == (2 if counted else 1)
+    # The API filters must agree with the research query in every one of these cases.
+    with duckdb.connect(str(clinic.out / "clinical.duckdb"), read_only=True) as con:
+        assert len(find_patients(con, **RESEARCH_FILTERS)) == (2 if counted else 1)
 
 
 def test_earliest_metformin_date_is_used(clinic):

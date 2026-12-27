@@ -28,3 +28,8 @@ DATE,PATIENT,ENCOUNTER,CODE,DESCRIPTION,VALUE,UNITS,TYPE
 2011-02-01T09:00:00Z,made-up-stranger,visit-x,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,7.5,%,numeric
 2011-02-01T09:00:00Z,made-up-patient-18,visit-x,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,,%,numeric
 2011-01-10T09:00:00Z,made-up-patient-01,visit-x,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,6.5,%,numeric
+2011-01-10T09:00:00Z,made-up-patient-23,visit-x,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,5.0,%,numeric
+2011-01-10T09:00:00Z,made-up-patient-24,visit-x,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,5.0,%,numeric
+2011-01-10T09:00:00Z,made-up-patient-25,visit-x,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,5.0,%,numeric
+2011-01-10T09:00:00Z,made-up-patient-26,visit-x,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,5.0,%,numeric
+2011-01-10T09:00:00Z,made-up-patient-27,visit-x,4548-4,Hemoglobin A1c/Hemoglobin.total in Blood,5.0,%,numeric
