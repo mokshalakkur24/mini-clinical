@@ -1,0 +1,9 @@
+output/
+__pycache__/
+.pytest_cache/
+.venv/
+*.duckdb
+*.zip
+# never commit the clinical data
+coherent-clinical-data-csv/
+data/

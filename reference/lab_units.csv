@@ -1,0 +1,125 @@
+code,unit_in,value_from,value_to,multiply,add,unit_out,note
+10230-1,%,,,1,0,%,Left ventricular Ejection fraction
+10834-0,g/L,,10,1,0,g/dL,Globulin: values near 2.7 only make sense as g/dL so the label is wrong
+10834-0,g/L,10,,0.1,0,g/dL,Globulin: a true g/L value
+10834-0,g/dL,,,1,0,g/dL,Globulin
+14959-1,mg/g,,,1,0,mg/g,Microalbumin Creatinine Ratio
+1742-6,U/L,,,1,0,U/L,Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma
+1742-6,[iU]/L,,,1,0,U/L,ALT (Elevated)
+1751-7,g/dL,,,1,0,g/dL,Albumin [Mass/volume] in Serum or Plasma
+17861-6,mg/dL,,,1,0,mg/dL,Calcium [Mass/volume] in Serum or Plasma
+18262-6,mg/dL,,,1,0,mg/dL,Low Density Lipoprotein Cholesterol
+19123-9,mg/dL,,,1,0,mg/dL,Magnesium [Mass/volume] in Serum or Plasma
+1920-8,U/L,,,1,0,U/L,Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma
+1920-8,[iU]/L,,,1,0,U/L,AST (Elevated)
+1975-2,mg/dL,,,1,0,mg/dL,Bilirubin.total [Mass/volume] in Serum or Plasma
+19926-5,%,,,1,0,%,FEV1/FVC
+2028-9,mmol/L,,,1,0,mmol/L,Carbon dioxide  total [Moles/volume] in Serum or Plasma
+20505-4,mg/dL,,,1,0,mg/dL,Bilirubin.total [Mass/volume] in Urine by Test strip
+20565-8,mmol/L,,,1,0,mmol/L,Carbon Dioxide
+20570-8,%,,,1,0,%,Hematocrit [Volume Fraction] of Blood
+2069-3,mmol/L,,,1,0,mmol/L,Chloride
+2075-0,mmol/L,,,1,0,mmol/L,Chloride [Moles/volume] in Serum or Plasma
+2085-9,mg/dL,,,1,0,mg/dL,High Density Lipoprotein Cholesterol
+2093-3,mg/dL,,,1,0,mg/dL,Total Cholesterol
+21000-5,fL,,,1,0,fL,Erythrocyte distribution width [Entitic volume] by Automated count
+2160-0,mg/dL,,,1,0,mg/dL,Creatinine [Mass/volume] in Serum or Plasma
+2276-4,ug/L,,,1,0,ug/L,Ferritin [Mass/volume] in Serum or Plasma
+2339-0,mg/dL,,,1,0,mg/dL,Glucose
+2345-7,mg/dL,,,1,0,mg/dL,Glucose [Mass/volume] in Serum or Plasma
+2498-4,ug/dL,,,1,0,ug/dL,Iron [Mass/volume] in Serum or Plasma
+2500-7,ug/dL,,,1,0,ug/dL,Iron binding capacity [Mass/volume] in Serum or Plasma
+2502-3,%,,,1,0,%,Iron saturation [Mass Fraction] in Serum or Plasma
+2571-8,mg/dL,,,1,0,mg/dL,Triglycerides
+26453-1,10*6/uL,,,1,0,10*6/uL,Red Blood Cell
+26464-8,K/uL,,,1,0,10*3/uL,White Blood Cell (Elevated)
+26515-7,K/uL,,,1,0,10*3/uL,Platelet Count
+2708-6,%,,,1,0,%,Oxygen saturation in Arterial blood
+2823-3,mmol/L,,,1,0,mmol/L,Potassium [Moles/volume] in Serum or Plasma
+2857-1,ng/mL,,,1,0,ng/mL,Prostate specific Ag [Mass/volume] in Serum or Plasma
+2885-2,g/dL,,,1,0,g/dL,Protein [Mass/volume] in Serum or Plasma
+29463-7,kg,,,1,0,kg,Body Weight
+2947-0,mmol/L,,,1,0,mmol/L,Sodium
+2951-2,mmol/L,,,1,0,mmol/L,Sodium [Moles/volume] in Serum or Plasma
+3016-3,m[IU]/L,,,1,0,m[IU]/L,Thyrotropin [Units/volume] in Serum or Plasma
+3024-7,ng/dl,,,1,0,ng/dL,Thyroxine (T4) free [Mass/volume] in Serum or Plasma
+30385-9,%,,,1,0,%,RBC Distribution Width
+30428-7,fL,,,1,0,fL,MCV
+3094-0,mg/dL,,,1,0,mg/dL,Urea nitrogen [Mass/volume] in Serum or Plasma
+32207-3,fL,,,1,0,fL,Platelet distribution width [Entitic volume] in Blood by Automated count
+32623-1,fL,,,1,0,fL,Platelet mean volume [Entitic volume] in Blood by Automated count
+33037-3,mmol/L,,,1,0,mmol/L,Anion Gap
+33728-7,cm,,,1,0,cm,Size.maximum dimension in Tumor
+33756-8,mm,,,1,0,mm,Polyp size greatest dimension by CAP cancer protocols
+33762-6,pg/mL,,,1,0,pg/mL,NT-proBNP
+33914-3,mL/min,,,1,0,mL/min/{1.73_m2},eGFR: LOINC 33914-3 is already per 1.73 m2
+33914-3,mL/min/{1.73_m2},,,1,0,mL/min/{1.73_m2},Estimated Glomerular Filtration Rate
+38265-5,{T-score},,,1,0,{T-score},DXA [T-score] Bone density
+38483-4,mg/dL,,,1,0,mg/dL,Creatinine
+39156-5,kg/m2,,,1,0,kg/m2,Body Mass Index
+42719-5,mg/dL,,,1,0,mg/dL,Total Bilirubin (Elevated)
+4544-3,%,,,1,0,%,Hematocrit [Volume Fraction] of Blood by Automated count
+4548-4,%,2,20,1,0,%,HbA1c
+4548-4,mmol/mol,10,200,0.09148,2.152,%,HbA1c: IFCC to NGSP master equation
+46240-8,{count},,,1,0,{count},History of Hospitalizations+Outpatient visits
+49765-1,mg/dL,,,1,0,mg/dL,Calcium
+57905-2,ng/mL,,,1,0,ng/mL,Hemoglobin.gastrointestinal [Presence] in Stool by Immunologic method
+5792-7,mg/dL,,,1,0,mg/dL,Glucose [Mass/volume] in Urine by Test strip
+5797-6,mg/dL,,,1,0,mg/dL,Ketones [Mass/volume] in Urine by Test strip
+5803-2,pH,,,1,0,pH,pH of Urine by Test strip
+5804-0,mg/dL,,,1,0,mg/dL,Protein [Mass/volume] in Urine by Test strip
+5811-5,{nominal},,,1,0,{nominal},Specific gravity of Urine by Test strip
+59576-9,%,,,1,0,%,Body mass index (BMI) [Percentile] Per age and gender
+6075-6,kU/L,,,1,0,kU/L,Cladosporium herbarum IgE Ab in Serum
+6082-2,kU/L,,,1,0,kU/L,Codfish IgE Ab in Serum
+6085-5,kU/L,,,1,0,kU/L,Common Ragweed IgE Ab in Serum
+6095-4,kU/L,,,1,0,kU/L,American house dust mite IgE Ab in Serum
+6106-9,kU/L,,,1,0,kU/L,Egg white IgE Ab in Serum
+6158-0,kU/L,,,1,0,kU/L,Latex IgE Ab in Serum
+6189-5,kU/L,,,1,0,kU/L,White oak IgE Ab in Serum
+6206-7,kU/L,,,1,0,kU/L,Peanut IgE Ab in Serum
+6246-3,kU/L,,,1,0,kU/L,Shrimp IgE Ab in Serum
+6248-9,kU/L,,,1,0,kU/L,Soybean IgE Ab in Serum
+6273-7,kU/L,,,1,0,kU/L,Walnut IgE Ab in Serum
+6276-0,kU/L,,,1,0,kU/L,Wheat IgE Ab in Serum
+6298-4,mmol/L,,,1,0,mmol/L,Potassium
+6299-2,mg/dL,,,1,0,mg/dL,Urea Nitrogen
+66519-0,%,,,1,0,%,Percentage area affected by eczema Head and Neck
+66524-0,%,,,1,0,%,Percentage area affected by eczema Upper extremitiy - bilateral
+66529-9,%,,,1,0,%,Percentage area affected by eczema Trunk
+66534-9,%,,,1,0,%,Percentage area affected by eczema Lower extremitiy - bilateral
+6690-2,10*3/uL,,,1,0,10*3/uL,Leukocytes [#/volume] in Blood by Automated count
+6768-6,U/L,,,1,0,U/L,Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma
+6768-6,[iU]/L,,,1,0,U/L,Alkaline Phosphatase
+6833-8,kU/L,,,1,0,kU/L,Cat dander IgE Ab in Serum
+6844-5,kU/L,,,1,0,kU/L,Honey bee IgE Ab in Serum
+718-7,g/dL,,,1,0,g/dL,Hemoglobin [Mass/volume] in Blood
+71970-8,units,,,1,0,units,PROMIS-10 Global Mental Health (GMH) score
+71972-4,units,,,1,0,units,PROMIS-10 Global Physical Health (GPH) score
+72106-8,{score},,,1,0,{score},Total score [MMSE]
+72514-3,{score},,,1,0,{score},Pain severity - 0-10 verbal numeric rating [Score] - Reported
+7258-7,kU/L,,,1,0,kU/L,Cow milk IgE Ab in Serum
+74006-8,kg,,,1,0,kg,Weight difference [Mass difference] --pre dialysis - post dialysis
+75443-2,{nominal},,,1,0,{nominal},Mental health Outpatient Note
+77606-2,%,,,1,0,%,Weight-for-length Per age and sex
+777-3,10*3/uL,,,1,0,10*3/uL,Platelets [#/volume] in Blood by Automated count
+785-6,pg,,,1,0,pg,MCH [Entitic mass] by Automated count
+786-4,g/dL,,,1,0,g/dL,MCHC [Mass/volume] by Automated count
+787-2,fL,,,1,0,fL,MCV [Entitic volume] by Automated count
+788-0,%,,,1,0,%,Erythrocyte distribution width [Ratio] by Automated count
+789-8,10*6/uL,,,1,0,10*6/uL,Erythrocytes [#/volume] in Blood by Automated count
+8302-2,cm,,,1,0,cm,Body Height
+8310-5,Cel,,,1,0,Cel,Body temperature
+84215-3,{nominal},,,1,0,{nominal},Mental health Telehealth Note
+8462-4,mm[Hg],,,1,0,mm[Hg],Diastolic Blood Pressure
+8480-6,mm[Hg],,,1,0,mm[Hg],Systolic Blood Pressure
+85343-2,{#},,,1,0,{#},Lymph nodes with macrometastases [#] in Cancer specimen by Light microscopy
+85344-0,{#},,,1,0,{#},Lymph nodes with micrometastases [#] in Cancer specimen by Light microscopy
+85352-3,{#},,,1,0,{#},Lymph nodes with isolated tumor cells [#] in Cancer specimen by Light microscopy
+8867-4,/min,,,1,0,/min,Heart rate
+89579-7,pg/mL,,,1,0,pg/mL,Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method
+9279-1,/min,,,1,0,/min,Respiratory rate
+9843-4,cm,,,1,0,cm,Head Occipital-frontal circumference
+DALY,a,,,1,0,a,DALY
+QALY,a,,,1,0,a,QALY
+QOLS,{score},,,1,0,{score},QOLS
