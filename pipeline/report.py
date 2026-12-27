@@ -1,4 +1,4 @@
-"""Step C: prove that no row vanished, then write the two reports."""
+"""Step D: prove that no row vanished, then write the two reports."""
 from pathlib import Path
 
 
@@ -11,10 +11,13 @@ def check_totals(con) -> None:
     """Rows read must equal rows kept plus rows rejected, for every file."""
     for source, read in con.execute("SELECT source_file, n FROM rows_read").fetchall():
         table = source.removesuffix(".csv")
-        kept = con.execute(f"SELECT count(*) FROM store.{table}").fetchone()[0]
+        kept = con.execute(f"SELECT count(*) FROM clean.{table}").fetchone()[0]
         rejected = con.execute("SELECT count(*) FROM rejected WHERE source_file = ?", [source]).fetchone()[0]
         if read != kept + rejected:
             raise RuntimeError(f"{source}: read {read}, kept {kept}, rejected {rejected}")
+        stored = con.execute(f"SELECT count(*) FROM store.{table}").fetchone()[0]
+        if stored != kept:
+            raise RuntimeError(f"{source}: {kept} clean rows but {stored} in the final store")
 
 
 def write_reports(con, folder: Path) -> None:

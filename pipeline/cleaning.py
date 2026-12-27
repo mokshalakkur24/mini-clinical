@@ -1,8 +1,8 @@
-"""Step B: apply the cleaning rules.
+"""Step B: apply the cleaning rules. Results go to the temporary `clean` schema.
 
 Each table gets one pass. A row is given the FIRST problem that applies to it,
 in the order written in the CASE. Rows with a problem go to `rejected`; the
-rest go to the clean store with proper types.
+rest go to the clean tables with proper types.
 """
 from pathlib import Path
 
@@ -21,6 +21,10 @@ def as_date(column: str) -> str:
 
 
 def clean_all(con, today) -> None:
+    con.execute("CREATE SCHEMA clean")
+    # Age in completed years: year difference, minus 1 if the birthday is still to come.
+    con.execute("""CREATE MACRO completed_years(born, day) AS
+        year(day) - year(born) - (strftime(day, '%m%d') < strftime(born, '%m%d'))::INT""")
     con.execute("CREATE TABLE changes (source_file TEXT, rule TEXT, effect TEXT, n BIGINT)")
     con.execute("CREATE TABLE settings AS SELECT ?::DATE AS today", [today])
     clean_patients(con)
@@ -30,11 +34,11 @@ def clean_all(con, today) -> None:
 
 
 def _split(con, table: str, columns: str) -> None:
-    """Send rows of `checked` to the reject log or to the clean store."""
+    """Send rows of `checked` to the reject log or to the clean tables."""
     con.execute(
         f"INSERT INTO rejected SELECT '{table}.csv', row_number, problem FROM checked WHERE problem IS NOT NULL"
     )
-    con.execute(f"CREATE TABLE store.{table} AS SELECT {columns} FROM checked WHERE problem IS NULL")
+    con.execute(f"CREATE TABLE clean.{table} AS SELECT {columns} FROM checked WHERE problem IS NULL")
 
 
 def _note(con, table: str, rule: str, effect: str, condition: str) -> None:
@@ -73,7 +77,7 @@ def _event_source(con, table: str, date_column: str) -> str:
                r.PATIENT IN (SELECT Id FROM raw_patients) AS patient_listed,
                {as_date('r.' + date_column)} AS event_date,
                {_copy_number(con, table)} AS copy_number
-        FROM raw_{table} r LEFT JOIN store.patients p ON p.patient_id = r.PATIENT
+        FROM raw_{table} r LEFT JOIN clean.patients p ON p.patient_id = r.PATIENT
     """
 
 
@@ -100,10 +104,12 @@ def clean_patients(con) -> None:
                    THEN 'patient_id_used_twice' END) AS problem
         FROM judged
     """)
-    # Names, addresses and ID numbers are deliberately not copied.
+    # Names, addresses and ID numbers are here only so privacy.py can replace them.
     _split(con, "patients", """
         Id AS patient_id, birth_date, CASE WHEN death_ok THEN death_read END AS death_date,
-        nullif(GENDER, '') AS gender, nullif(RACE, '') AS race, nullif(ETHNICITY, '') AS ethnicity
+        nullif(GENDER, '') AS gender, nullif(RACE, '') AS race, nullif(ETHNICITY, '') AS ethnicity,
+        nullif(trim(FIRST || ' ' || LAST), '') AS name, nullif(ADDRESS, '') AS address,
+        nullif(SSN, '') AS ssn, nullif(DRIVERS, '') AS drivers, nullif(PASSPORT, '') AS passport
     """)
     _note(con, "patients", "unusable_death_date_cleared", "changed", "DEATHDATE <> '' AND death_ok IS NOT TRUE")
 
@@ -149,6 +155,7 @@ def clean_medications(con) -> None:
     _split(con, "medications", """
         PATIENT AS patient_id, nullif(ENCOUNTER, '') AS encounter_id, CODE AS code,
         DESCRIPTION AS description, generic AS generic_name, event_date AS start_date, stop_date,
+        completed_years(birth_date, event_date) AS age_at_start,
         coalesce(stop_date < event_date, false) AS stop_before_start,
         coalesce(event_date > death_date, false) AS after_death,
         repeated AS repeated_prescription

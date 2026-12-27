@@ -1,10 +1,7 @@
 # Mini Clinical Data Platform
 
-Dumroo Hackathon 2026, Problem 3. Turns four raw CSV files of synthetic patients into one clean
-DuckDB file and answers the research question.
-
-**Status:** step 1 of 4 is done (load, clean, reject log, research answer).
-**The store still holds the original patient and encounter IDs until step 2 is built. Do not share `output/clinical.duckdb` yet.**
+Dumroo Hackathon 2026, Problem 3. Turns four raw CSV files of synthetic patients into one clean,
+private DuckDB file, answers the research question, and lets researchers count patients without seeing records.
 
 ## Run it
 
@@ -16,13 +13,26 @@ python run.py --data path/to/coherent-clinical-data-csv
 python -m pytest
 ```
 
+See everything in one go, including the bad inputs:
+
+```
+python demo.py --data path/to/coherent-clinical-data-csv
+```
+
+Start the query API, then open http://127.0.0.1:8000/docs in a browser:
+
+```
+python serve.py
+```
+
 `--data` accepts any folder with the same four files. `--out` changes the results folder (default `output`).
+The first run creates `private/secret.key`. Keep it out of GitHub: whoever has it could recompute the made-up IDs.
 
 ## What you get
 
 | File in `output/` | What it holds |
 |---|---|
-| `clinical.duckdb` | Clean tables: `patients`, `conditions`, `medications`, `observations` |
+| `clinical.duckdb` | Clean, private tables: `patients`, `conditions`, `medications`, `observations` |
 | `rejected_rows.csv` | Every row left out: file, row number and reason. No IDs or values |
 | `rule_report.csv` | How many rows each rule rejected, changed, flagged or kept |
 
@@ -35,8 +45,31 @@ Row numbers count data rows, so the first row under the header is 1.
 3. **`pipeline/cleaning.py`** gives each row the first problem that applies, or none. Rows with a problem go to the log; the rest get real dates, numbers and units.
 4. **`pipeline/drug_names.py`** turns a prescription description into generic ingredients. Brand names are looked up in `reference/drug_brands.csv`.
 5. **`reference/lab_units.csv`** lists, for each lab test and unit, how to reach the one standard unit.
-6. **`pipeline/report.py`** checks that rows read = rows kept + rows rejected, and stops the run if not. Then it writes the reports.
-7. **`pipeline/research.py`** holds the research question as one SQL query.
+6. **`pipeline/privacy.py`** swaps names, addresses and IDs for made-up ones, shifts dates, then searches the result for original details and stops the run if it finds any.
+7. **`pipeline/report.py`** checks that rows read = rows kept + rows rejected, and stops the run if not. Then it writes the reports.
+8. **`pipeline/research.py`** holds the research question as one SQL query.
+9. **`pipeline/api.py`** answers count questions. `serve.py` starts it.
+10. **`demo.py`** runs the real data, then the made-up bad inputs in `examples/bad_inputs`, then queries that try to single someone out.
+
+## Privacy
+
+- **Made-up IDs:** a hash of the original and a secret key. The same key always gives the same ID, so results can be repeated.
+- **Dropped completely:** birthplace, city, county, ZIP, location and money columns.
+- **Date shifting (bonus):** each patient's dates all move back by the same 1 to 365 days, so gaps between events stay exact. The run stops if the research answer changes.
+- **Age:** worked out before shifting, because leap years can make it a day wrong afterwards.
+- **Small counts:** the API refuses any count under 10. Zero gets the same reply as one, so a refusal reveals nothing about who exists.
+
+### Several queries that together reveal one person
+
+Example: 21 people have diabetes and 20 of them take metformin. Each count is allowed alone, but subtracting them shows that one person does not take it.
+
+**Built (my own feature):** the API remembers the group behind every answer. It refuses a new count if one group sits inside the other and they differ by fewer than 10 people. The total number of patients counts as already answered.
+
+**Not built, and how I would do it:**
+- Three or more queries combined can still get around a pairwise check. I would limit the number of queries per researcher and check combinations.
+- The memory is lost when the API restarts. I would store it in a file.
+- A refusal is itself a small hint. Adding a little random noise to every count would cover that, at the cost of exact answers.
+- Callers are not identified. I would add logins and an audit log.
 
 ## Rules and why
 
@@ -58,15 +91,13 @@ Row numbers count data rows, so the first row under the header is 1.
 
 ## Limits
 
+- The API filters cannot say "after the first metformin date" or "aged 18 or over". Diabetes + metformin + HbA1c above 5.7 gives 70 there, because it includes tests on or before the first metformin date. The exact question is answered by `run.py`.
+- `clinical.duckdb` holds one row per event. Researchers should get the API, not the file.
+- Gender, race and ethnicity are kept, so a rare combination could still stand out in the file.
+- ECG recordings and images stay as raw data. The leak check reads text, not pictures.
 - A lab test missing from `lab_units.csv` keeps its unit as written and is counted in the report as `numeric_test_missing_from_unit_table`.
 - A brand missing from `drug_brands.csv` keeps its own name.
 - Only HbA1c has a possible-value range so far. Other odd values pass through, such as creatinine of 89 mg/dL.
 - A diagnosis with an impossible start date is rejected, so it does not count as a diagnosis.
-
-## Still to build
-
-2. Stable made-up IDs and removal of identifying details
-3. Query API with refusal of counts under 10, and the bad-input demo
-4. Bonuses: date shifting, and one feature of my own
 
 Data: Coherent Data Set, MITRE, CC BY 4.0. Not included here.
